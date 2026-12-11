@@ -1,4 +1,4 @@
-{% set version = "0.38.1" %}
+{% set version = "0.39.0" %}
 
 package:
   name: mccode-antlr
@@ -6,11 +6,11 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/m/mccode_antlr/mccode_antlr-{{ version }}.tar.gz
-  sha256: ab5279f187ea99a525fbd477f118365eaae9efebc2cc20da8753785691f165c9
+  sha256: de0c470129209c8aa0babe5e3f541454f7cfd26ecae5edd4b7138db04d992422
 
 build:
   noarch: python
-  number: 1
+  number: 0
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   entry_points:
     - mcstas-antlr = mccode_antlr.cli.commands:mcstas
