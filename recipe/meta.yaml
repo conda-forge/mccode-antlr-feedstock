@@ -17,7 +17,11 @@ build:
     - mcxtrace-antlr = mccode_antlr.cli.commands:mcxtrace
     - mcrun-antlr = mccode_antlr.run.runner:mcstas_cmd
     - mxrun-antlr = mccode_antlr.run.runner:mcxtrace_cmd
+    - mcc-antlr = mccode_antlr.cli.compiler:mcstas_compile
+    - mxc-antlr = mccode_antlr.cli.compiler:mcxtrace_compile
     - mccode-antlr = mccode_antlr.cli.management:mccode_management
+    - mcfmt = mccode_antlr.cli.format:mcfmt
+    - mcdisplay-antlr-step = mccode_antlr.cli.step:main
 
 requirements:
   host:
@@ -33,12 +37,13 @@ requirements:
     - antlr4-python3-runtime >=4.13.2
     - pooch >=1.7.0
     - confuse >=2.2.1
-    - loguru >=0.7.2
     - gitpython >=3.1.43
     - msgspec >=0.19.0
     - networkx >=3.0
     - sympy >=1.12
     - rich >=13.0.0
+    - packaging
+    - pyyaml
 
 test:
   imports:
@@ -50,7 +55,11 @@ test:
     - mcxtrace-antlr --help
     - mcrun-antlr --help
     - mxrun-antlr --help
+    - mcc-antlr --help
+    - mxc-antlr --help
     - mccode-antlr --help
+    - mcfmt --help
+    - mcdisplay-antlr-step --help
   source_files:
     - tests
   requires:
